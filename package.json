@@ -55,18 +55,35 @@
   },
   "dependencies": {
     "@Nebu/env": "workspace:*",
+    "@sentry/nextjs": "^10.70.0",
+    "@sentry/node": "^10.70.0",
+    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/redis": "^1.38.2",
+    "bullmq": "^6.1.2",
     "dotenv": "catalog:",
+    "ioredis": "^6.0.0",
+    "pino": "^10.3.1",
+    "posthog-js": "^1.417.3",
+    "posthog-node": "^5.49.1",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "stripe": "^22.5.0",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@Nebu/config": "workspace:*",
     "@biomejs/biome": "2.5.3",
     "@cloudflare/workers-types": "catalog:",
+    "@playwright/test": "^1.62.1",
+    "@testing-library/react": "^16.3.2",
     "@types/bun": "catalog:",
+    "@vitest/ui": "^4.1.10",
+    "jsdom": "^30.0.1",
     "lefthook": "latest",
     "turbo": "^2.10.7",
     "typescript": "^6.0.3",
-    "ultracite": "7.9.4"
+    "ultracite": "7.9.4",
+    "vitest": "^4.1.10"
   },
   "packageManager": "bun@1.2.22"
 }

@@ -1,130 +1,420 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@source "../../../apps/**/*.{ts,tsx}";
-@source "../**/*.{ts,tsx}";
+/* =============================================
+   NEBU — Verified Commerce & Luxury Infrastructure
+   Palette: Vercel × Egyptian Royalty × Gemstones
+   Vibe: Prestige · Trust · Opulence · Ancient × Modern
+   ============================================= */
 
-@custom-variant dark (&:is(.dark *));
+/* Font loading: Inter, Playfair Display, and Cormorant Garamond are loaded via
+   next/font/google in apps/web/src/app/layout.tsx, not a CSS @import — a runtime
+   @import is render-blocking and leaks visitor IPs to Google on every page load.
+   next/font wires each family to a CSS variable that the --font-* custom properties
+   below reference. See the layout.tsx setup for the exact variable names. */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+}
+button,
+a {
+	cursor: pointer;
+}
+a {
+	text-decoration: none;
+}
+li {
+	list-style: none;
+}
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+	/* ── BRAND CORE ── */
+	--nebu-obsidian: oklch(0.08 0.02 250);
+	--nebu-obsidian-soft: oklch(0.12 0.03 250);
+	--nebu-abyss: oklch(0.05 0.01 250);
+
+	--nebu-vercel-blue: oklch(0.55 0.14 260);
+	--nebu-vercel-soft: oklch(0.75 0.1 260);
+	--nebu-vercel-glow: oklch(0.55 0.14 260 / 0.3);
+
+	--nebu-gold: oklch(0.68 0.12 85);
+	--nebu-gold-light: oklch(0.88 0.06 85);
+	--nebu-gold-glow: oklch(0.68 0.12 85 / 0.35);
+
+	/* ── GEMSTONE SPECTRUM ── */
+	/* NOTE: this section was reconciled against Complete_A_to_Z §1.4 on 2026-07-21.
+     Original tokens kept as-is for backward compatibility; new tokens added to close
+     the spec gap. Amethyst, Alexandrite, Tanzanite, Imperial Topaz, Moonstone, Fire
+     Opal, and Spinel from §1.4's "extends beyond requested list" set are still NOT
+     implemented — out of scope for this pass, flag if you want them added too. */
+
+	--gem-diamond: oklch(0.97 0.01 250);
+	--gem-diamond-shine: oklch(0.97 0.01 250 / 0.5);
+	--gem-diamond-blue: oklch(0.94 0.02 240); /* blue-white flash */
+	--gem-diamond-fire: oklch(
+		0.9 0.15 50 / 0.6
+	); /* spectral fire dispersion — a single token is a simplification;
+                                                        true dispersion reads better as an animated conic-gradient in
+                                                        component code using this as one of the stops */
+
+	--gem-ruby: oklch(
+		0.52 0.18 25
+	); /* Burmese "pigeon blood" red — the benchmark ruby grade */
+	--gem-ruby-soft: oklch(0.9 0.05 25);
+	--gem-ruby-glow: oklch(0.52 0.18 25 / 0.3);
+	--gem-ruby-vivid: oklch(0.55 0.22 25);
+	--gem-ruby-deep: oklch(0.38 0.16 20);
+
+	--gem-emerald: oklch(
+		0.62 0.14 145
+	); /* Muzo Colombian green — the benchmark emerald origin */
+	--gem-emerald-soft: oklch(0.92 0.04 145);
+	--gem-emerald-glow: oklch(0.62 0.14 145 / 0.25);
+	--gem-emerald-vivid: oklch(0.58 0.17 145);
+	--gem-emerald-deep: oklch(0.4 0.13 150);
+
+	--gem-sapphire: oklch(0.48 0.14 260);
+	--gem-sapphire-soft: oklch(0.9 0.05 260);
+	--gem-sapphire-glow: oklch(0.48 0.14 260 / 0.3);
+	--gem-sapphire-royal: oklch(
+		0.42 0.16 265
+	); /* Kashmir blue — the primary sapphire tone */
+	--gem-sapphire-padparadscha: oklch(
+		0.75 0.12 45
+	); /* rare salmon-pink sapphire */
+
+	--gem-turquoise: oklch(0.72 0.1 195);
+	--gem-turquoise-soft: oklch(0.9 0.04 195);
+
+	--gem-lapis: oklch(0.42 0.12 260);
+	--gem-lapis-soft: oklch(0.88 0.05 260);
+
+	--gem-carnelian: oklch(0.58 0.14 45);
+	--gem-carnelian-soft: oklch(0.92 0.04 45);
+
+	--gem-yellow-diamond: oklch(0.82 0.1 90);
+	--gem-tiffany-yellow: oklch(
+		0.85 0.13 95
+	); /* canary yellow — the iconic Tiffany diamond color */
+	--gem-tiffany-bright: oklch(0.88 0.16 92);
+
+	--gem-hope-blue: oklch(0.45 0.1 240);
+	--gem-hope: var(
+		--gem-hope-blue
+	); /* alias so both spec name and original name resolve */
+	--gem-hope-dark: oklch(0.3 0.08 240);
+	--gem-hope-phosphor: oklch(
+		0.55 0.2 15 / 0.7
+	); /* the Hope Diamond's famous red phosphorescence under UV */
+
+	--gem-cullinan: oklch(
+		0.98 0.005 250
+	); /* flawless colorless — the world's largest cut diamond */
+	--gem-koh-i-noor: oklch(
+		0.95 0.02 85
+	); /* warm near-colorless, matching the real stone's character */
+
+	--gem-star-india: oklch(0.55 0.06 250); /* blue-gray sapphire tone */
+	--gem-star-asterism: oklch(
+		0.9 0.02 250 / 0.8
+	); /* the star (asterism) light effect itself — use as a
+                                                          radial highlight/streak overlay, not a fill color */
+
+	--gem-peregrina: oklch(0.93 0.01 80); /* La Peregrina pearl */
+	--gem-pearl: var(--gem-peregrina);
+	--gem-pearl-black: oklch(0.25 0.02 250);
+	--gem-pearl-pink: oklch(0.88 0.03 20);
+
+	/* ── EGYPTIAN ROYAL ── */
+	--egypt-royal-red: oklch(0.48 0.16 30);
+	--egypt-royal-blue: oklch(0.4 0.12 250);
+	--egypt-royal-gold: oklch(0.72 0.1 85);
+	--egypt-papyrus: oklch(0.92 0.04 80);
+	--egypt-desert: oklch(0.78 0.06 70);
+
+	/* ── NEUTRAL SPECTRUM ── */
+	--nebu-void: oklch(0.06 0.01 250);
+	--nebu-slate: oklch(0.25 0.03 250);
+	--nebu-slate-muted: oklch(0.5 0.04 250);
+	--nebu-slate-subtle: oklch(0.65 0.03 250);
+	--nebu-cloud: oklch(0.9 0.02 250);
+	--nebu-mist: oklch(0.95 0.01 250);
+	--nebu-pure: oklch(1 0 0);
+
+	/* ── SEMANTIC UTILITY ── */
+	--nebu-success: var(--gem-emerald);
+	--nebu-success-bg: var(--gem-emerald-soft);
+	--nebu-warning: var(--gem-carnelian);
+	--nebu-warning-bg: var(--gem-carnelian-soft);
+	--nebu-danger: var(--gem-ruby);
+	--nebu-danger-bg: var(--gem-ruby-soft);
+	--nebu-info: var(--gem-sapphire);
+	--nebu-info-bg: var(--gem-sapphire-soft);
+
+	/* ── SEMANTIC MAPPING ── */
+	--color-bg: var(--nebu-abyss);
+	--color-bg-elevated: var(
+		--nebu-obsidian-soft
+	); /* FIXED 2026-07: was mapped to the darker token, inverting
+                                                        the usual convention where elevated surfaces read lighter
+                                                        than the base and sunken/recessed ones read darker */
+	--color-bg-sunken: var(--nebu-obsidian);
+	--color-text: var(--gem-diamond);
+	--color-text-muted: oklch(0.75 0.03 250);
+	--color-text-subtle: oklch(0.6 0.04 250);
+	--color-text-inverse: var(--nebu-abyss);
+	--color-border: oklch(0.2 0.03 250);
+	--color-border-light: oklch(0.18 0.025 250);
+	--color-surface: var(--nebu-obsidian);
+	--color-primary: var(--nebu-vercel-blue);
+	--color-secondary: var(--nebu-gold);
+	--color-accent: var(
+		--gem-hope
+	); /* FIXED 2026-07: was var(--gem-ruby), identical to --nebu-danger below —
+                                             a decorative accent and an error state rendered the same color risks
+                                             real confusion. Hope Diamond blue is distinctive and unclaimed by any
+                                             other semantic role. */
+
+	/* ── TYPOGRAPHY ── */
+	--font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+	--font-body: "Inter", system-ui, -apple-system, sans-serif;
+	--font-mono: "SF Mono", "Fira Code", "JetBrains Mono", monospace;
+	--font-luxury: "Cormorant Garamond", "Playfair Display", serif;
+
+	--font-weight-light: 300;
+	--font-weight-normal: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+	--font-weight-black: 800;
+
+	--line-height-tight: 1.1;
+	--line-height-snug: 1.25;
+	--line-height-normal: 1.55;
+	--line-height-loose: 1.75;
+
+	/* ── SPACING ── */
+	--space-0: 0rem;
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+	--space-20: 5rem;
+	--space-24: 6rem;
+	--space-32: 8rem;
+	--space-40: 10rem;
+
+	/* ── BORDER RADIUS ── */
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-xl: 16px;
+	--radius-2xl: 24px;
+	--radius-3xl: 32px;
+	--radius-full: 9999px;
+
+	/* ── SHADOWS ── */
+	--shadow-xs: 0 1px 3px oklch(0.05 0.02 250 / 0.2);
+	--shadow-sm:
+		0 2px 12px oklch(0.05 0.02 250 / 0.25),
+		0 1px 3px oklch(0.05 0.02 250 / 0.15);
+	--shadow-md:
+		0 4px 24px oklch(0.05 0.02 250 / 0.3), 0 2px 8px oklch(0.05 0.02 250 / 0.2);
+	--shadow-lg:
+		0 8px 40px oklch(0.05 0.02 250 / 0.35),
+		0 4px 12px oklch(0.05 0.02 250 / 0.25);
+	--shadow-xl:
+		0 16px 64px oklch(0.05 0.02 250 / 0.4),
+		0 8px 20px oklch(0.05 0.02 250 / 0.3);
+	--shadow-glow-blue: 0 0 30px var(--nebu-vercel-glow);
+	--shadow-glow-gold: 0 0 30px var(--nebu-gold-glow);
+	--shadow-glow-ruby: 0 0 30px var(--gem-ruby-glow);
+	--shadow-glow-emerald: 0 0 30px var(--gem-emerald-glow);
+	--shadow-glow-sapphire: 0 0 30px var(--gem-sapphire-glow);
+	/* glow-amethyst and glow-hope from §1.5 still need base amethyst tokens first — pending, see gemstone vault note above */
+	--shadow-inset: inset 0 1px 3px oklch(0.05 0.02 250 / 0.2);
+
+	/* ── EASINGS ── */
+	--ease-linear: linear;
+	--ease-fast: 0.2s ease;
+	--ease-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+	--ease-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+	--ease-spring: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-bounce: 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ease-out-expo: 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+	--ease-luxury: 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+
+	/* ── Z-INDEX ── */
+	--z-base: 0;
+	--z-dropdown: 100;
+	--z-sticky: 200;
+	--z-overlay: 298;
+	--z-drawer: 299;
+	--z-modal: 400;
+	--z-popover: 450;
+	--z-toast: 500;
+
+	/* ── LAYOUT ── */
+	--max-width-xs: 480px;
+	--max-width-sm: 640px;
+	--max-width-md: 768px;
+	--max-width-lg: 1024px;
+	--max-width-xl: 1280px;
+	--max-width-2xl: 1440px;
+	--navbar-h: 80px;
+	--section-px: clamp(1.5rem, 5vw, 5rem);
+	--section-py: clamp(5rem, 10vw, 10rem);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.87 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+html {
+	scroll-behavior: smooth;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
-@theme inline {
-  --font-sans: "Inter Variable", sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+body {
+	min-height: 100vh;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	font-weight: var(--font-weight-normal);
+	line-height: var(--line-height-normal);
+	color: var(--color-text);
+	background-color: var(--color-bg);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply font-sans bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-display);
+	font-weight: var(--font-weight-medium);
+	line-height: var(--line-height-tight);
+	color: var(--gem-diamond);
+}
+
+/* LIGHT MODE (rare for NEBU) */
+@media (prefers-color-scheme: light) {
+	:root {
+		--color-bg: var(--gem-diamond);
+		--color-bg-elevated: var(--nebu-pure);
+		--color-bg-sunken: var(--nebu-mist);
+		--color-text: var(--nebu-void);
+		--color-text-muted: var(--nebu-slate-muted);
+		--color-text-subtle: var(--nebu-slate-subtle);
+		--color-text-inverse: var(--gem-diamond);
+		--color-border: var(--nebu-cloud);
+		--color-border-light: oklch(0.94 0.02 250);
+		--color-surface: var(--nebu-pure);
+		--color-primary: var(--nebu-vercel-blue);
+		--color-secondary: var(--nebu-gold);
+		--color-accent: var(--gem-hope);
+	}
+}
+
+/* ANIMATIONS */
+@keyframes nebu-shimmer {
+	from {
+		background-position: -200% 0;
+	}
+	to {
+		background-position: 200% 0;
+	}
+}
+@keyframes nebu-glow-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 20px var(--nebu-gold-glow);
+	}
+	50% {
+		box-shadow:
+			0 0 40px var(--nebu-gold-glow),
+			0 0 60px var(--nebu-vercel-glow);
+	}
+}
+@keyframes nebu-diamond-sparkle {
+	0%,
+	100% {
+		opacity: 1;
+		filter: brightness(1);
+	}
+	50% {
+		opacity: 0.8;
+		filter: brightness(1.3);
+	}
+}
+
+/* UTILITIES */
+.nebu-shimmer {
+	background: linear-gradient(
+		90deg,
+		var(--color-bg-sunken) 25%,
+		var(--nebu-gold-light) 50%,
+		var(--color-bg-sunken) 75%
+	);
+	background-size: 200% 100%;
+	animation: nebu-shimmer 2.5s linear infinite;
+}
+.nebu-glow-gold {
+	animation: nebu-glow-pulse 3s ease-in-out infinite;
+}
+.nebu-sparkle {
+	animation: nebu-diamond-sparkle 2s ease-in-out infinite;
+}
+
+.reveal {
+	opacity: 0;
+	transform: translateY(40px);
+	transition:
+		opacity 0.8s var(--ease-luxury),
+		transform 0.8s var(--ease-spring);
+}
+.reveal[data-revealed="true"] {
+	opacity: 1;
+	transform: translateY(0);
+}
+.reveal-delay-1 {
+	transition-delay: 0.15s;
+}
+.reveal-delay-2 {
+	transition-delay: 0.3s;
+}
+.reveal-delay-3 {
+	transition-delay: 0.5s;
+}
+.reveal-delay-4 {
+	transition-delay: 0.7s;
+}
+.reveal-delay-5 {
+	transition-delay: 1s;
+}
+
+:focus-visible {
+	outline: 2px solid var(--nebu-gold);
+	outline-offset: 3px;
+	border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+	.reveal {
+		opacity: 1;
+		transform: none;
+	}
 }
